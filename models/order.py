@@ -12,6 +12,9 @@ from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Numeric, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from models.base import Base
+from models.order_item import OrderI, OrderItem
+from models.order_item import OrderItemtem
+from models.customer import Customer
 
 
 class Order(Base):
@@ -38,3 +41,5 @@ class Order(Base):
     status: Mapped[str] = mapped_column(String(20), nullable=False, default="Pending")
 
     customer: Mapped["Customer"] = relationship(back_populates="orders")
+
+    items: Mapped[list["OrderItem"]] = relationship(back_populates="order")
