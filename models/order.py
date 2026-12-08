@@ -12,10 +12,6 @@ from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Numeric, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from models.base import Base
-from models.order_item import OrderI, OrderItem
-from models.order_item import OrderItemtem
-from models.customer import Customer
-
 
 class Order(Base):
     """Represent a customer's purchase order."""
