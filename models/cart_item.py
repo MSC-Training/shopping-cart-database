@@ -25,3 +25,5 @@ class CartItem(Base):
     quantity: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
 
     cart: Mapped["Cart"] = relationship(back_populates="items")
+
+    product: Mapped["Product"] = relationship(back_populates="cart_items")
