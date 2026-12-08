@@ -11,6 +11,7 @@ from sqlalchemy import String, DateTime
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from models.base import Base
+from models.order import Order
 
 
 class Customer(Base):
@@ -27,3 +28,5 @@ class Customer(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
 
     carts: Mapped[list["Cart"]] = relationship(back_populates="customer")
+    
+    orders: Mapped[list["Order"]] = relationship(back_populates="customer")
