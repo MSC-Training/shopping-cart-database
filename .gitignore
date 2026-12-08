@@ -1,0 +1,24 @@
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE settings
+.vscode/
+.idea/
+
+# Test cache
+.pytest_cache/
+
+# Alembic cache
+alembic/__pycache__/
