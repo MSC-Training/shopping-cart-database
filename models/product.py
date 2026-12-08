@@ -8,7 +8,7 @@ This module defines the Product table and its columns.
 from decimal import Decimal
 
 from sqlalchemy import String, Text, Numeric, Integer, CheckConstraint
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from models.base import Base
 
@@ -36,3 +36,5 @@ class Product(Base):
     price: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False )
 
     stock_quantity: Mapped[int] = mapped_column(Integer, nullable=False,default=0 )
+    
+    cart_items: Mapped[list["CartItem"]] = relationship(back_populates="product")
