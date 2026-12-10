@@ -55,20 +55,20 @@ ORDERS = [
 ]
 
 
-def get_customer(db, email):
+def get_customer(db: Session, email: str) -> Customer:
     return db.execute(
         select(Customer).where(Customer.email == email)
     ).scalar_one()
 
 
-def get_product(db, name):
+def get_product(db: Session, name: str) -> Product:
     return db.execute(
         select(Product).where(Product.name == name)
         .order_by(Product.id).limit(1)
     ).scalar_one()
 
 
-def find_cart(db, customer, status):
+def find_cart(db: Session, customer: Customer, status: str) -> Cart | None:
     return db.scalar(
         select(Cart).where(
             Cart.customer_id == customer.id,
@@ -77,7 +77,7 @@ def find_cart(db, customer, status):
     )
 
 
-def sample_order_date(customer, preferred_date):
+def sample_order_date(customer: Customer, preferred_date: datetime) -> datetime:
     # Keep orders at or after registration, even for newly seeded customers.
     created_at = customer.created_at
     if created_at.tzinfo is None:
@@ -85,7 +85,7 @@ def sample_order_date(customer, preferred_date):
     return max(preferred_date, created_at + timedelta(microseconds=preferred_date.day))
 
 
-def find_order(db, customer, order_date):
+def find_order(db: Session, customer: Customer, order_date: datetime) -> Order | None:
     return db.scalar(
         select(Order).where(
             Order.customer_id == customer.id,
@@ -165,3 +165,74 @@ def seed_carts(db: Session) -> None:
                 db.add(cart_item)
 
     db.flush()
+
+def seed_orders(db: Session) -> None:
+    """Insert sample orders and their items if they do not exist."""
+
+    for customer_email, preferred_date, status, items in ORDERS:
+
+        # Find the customer who placed the order.
+        customer = get_customer(db, customer_email)
+
+        # Adjust the order date if the customer was registered later.
+        order_date = sample_order_date(customer, preferred_date)
+
+        # Check whether this order already exists.
+        order = find_order(db, customer, order_date)
+
+        if order is not None:
+            continue
+
+        # Calculate the total order amount.
+        total_amount = sum(
+            quantity * Decimal(unit_price)
+            for product_name, quantity, unit_price in items
+        )
+
+        # Create the order.
+        order = Order(
+            customer_id=customer.id,
+            order_date=order_date,
+            total_amount=total_amount,
+            status=status,
+        )
+
+        db.add(order)
+        db.flush()
+
+        # Add products to the order.
+        for product_name, quantity, unit_price in items:
+            product = get_product(db, product_name)
+
+            order_item = OrderItem(
+                order_id=order.id,
+                product_id=product.id,
+                quantity=quantity,
+                unit_price=Decimal(unit_price),
+            )
+
+            db.add(order_item)
+
+def main() -> None:
+    """Seed the database with sample customers, products, carts, and orders."""
+
+    db = SessionLocal()
+
+    try:
+        seed_customers_and_products(db)
+        seed_carts(db)
+        seed_orders(db)
+
+        db.commit()
+        print("Sample data inserted successfully.")
+
+    except Exception:
+        db.rollback()
+        raise
+
+    finally:
+        db.close()
+
+
+if __name__ == "__main__":
+    main()
