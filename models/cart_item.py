@@ -22,8 +22,6 @@ class CartItem(Base):
         CheckConstraint("quantity > 0", name="check_cart_item_quantity"),
     )
 
-    id: Mapped[int] = mapped_column(primary_key=True, index=True)
-
     cart_id: Mapped[int] = mapped_column(ForeignKey("carts.id"), nullable=False)
 
     product_id: Mapped[int] = mapped_column(ForeignKey("products.id"), nullable=False)

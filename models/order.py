@@ -26,7 +26,6 @@ class Order(Base):
         ),
     )
 
-    id: Mapped[int] = mapped_column(primary_key=True, index=True)
 
     customer_id: Mapped[int] = mapped_column(ForeignKey("customers.id"), nullable=False)
 
