@@ -49,3 +49,4 @@ def create_database() -> None:
 
 if __name__ == "__main__":
     create_database()
+
