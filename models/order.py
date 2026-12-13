@@ -36,3 +36,4 @@ class Order(Base):
 
     customer: Mapped["Customer"] = relationship(back_populates="orders")
     items: Mapped[list["OrderItem"]] = relationship(back_populates="order")
+

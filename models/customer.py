@@ -20,3 +20,4 @@ class Customer(Base):
     carts: Mapped[list["Cart"]] = relationship(back_populates="customer")
 
     orders: Mapped[list["Order"]] = relationship(back_populates="customer")
+

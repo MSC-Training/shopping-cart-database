@@ -32,4 +32,5 @@ class Product(Base):
     
     cart_items: Mapped[list["CartItem"]] = relationship(back_populates="product")
     order_items: Mapped[list["OrderItem"]] = relationship(back_populates="product")
+
     

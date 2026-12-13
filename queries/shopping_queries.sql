@@ -195,3 +195,4 @@ FROM orders AS o
 JOIN order_items AS oi
     ON o.id = oi.order_id
 WHERE o.status = 'Paid';
+
