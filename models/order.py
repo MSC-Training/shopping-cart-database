@@ -1,4 +1,3 @@
-
 """
 Order model module.
 
@@ -26,15 +25,14 @@ class Order(Base):
         ),
     )
 
-
     customer_id: Mapped[int] = mapped_column(ForeignKey("customers.id"), nullable=False)
-
-    order_date: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
-
+    order_date: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False,
+    )
     total_amount: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False)
-
     status: Mapped[str] = mapped_column(String(20), nullable=False, default="Pending")
 
     customer: Mapped["Customer"] = relationship(back_populates="orders")
-
     items: Mapped[list["OrderItem"]] = relationship(back_populates="order")

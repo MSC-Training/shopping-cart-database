@@ -1,4 +1,3 @@
-
 """
 Product model module.
 
@@ -11,7 +10,6 @@ from sqlalchemy import String, Text, Numeric, Integer, CheckConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from models.base import Base
-
 
 class Product(Base):
     """Represent a product available in the shopping cart."""
@@ -28,13 +26,10 @@ class Product(Base):
     )
 
     name: Mapped[str] = mapped_column(String(150), nullable=False )
-
     description: Mapped[str | None] = mapped_column(Text, nullable=True )
-
     price: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False )
-
     stock_quantity: Mapped[int] = mapped_column(Integer, nullable=False,default=0 )
     
     cart_items: Mapped[list["CartItem"]] = relationship(back_populates="product")
-
     order_items: Mapped[list["OrderItem"]] = relationship(back_populates="product")
+    

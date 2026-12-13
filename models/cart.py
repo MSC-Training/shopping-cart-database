@@ -1,4 +1,3 @@
-
 """
 Cart model module.
 
@@ -23,17 +22,8 @@ class Cart(Base):
         ),
     )
 
-    customer_id: Mapped[int] = mapped_column(
-        ForeignKey("customers.id"),
-        nullable=False,
-    )
-
-    status: Mapped[str] = mapped_column(
-        String(20),
-        nullable=False,
-        default="Active",
-    )
+    customer_id: Mapped[int] = mapped_column(ForeignKey("customers.id"), nullable=False)
+    status: Mapped[str] = mapped_column(String(20), nullable=False, default="Active")
 
     customer: Mapped["Customer"] = relationship(back_populates="carts")
-
     items: Mapped[list["CartItem"]] = relationship(back_populates="cart")

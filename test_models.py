@@ -1,4 +1,3 @@
-
 """
 Models test module.
 

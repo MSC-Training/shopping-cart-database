@@ -1,4 +1,3 @@
-
 """
 Order item model module.
 

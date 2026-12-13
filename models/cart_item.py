@@ -1,4 +1,3 @@
-
 """
 Cart item model module.
 
@@ -23,11 +22,8 @@ class CartItem(Base):
     )
 
     cart_id: Mapped[int] = mapped_column(ForeignKey("carts.id"), nullable=False)
-
     product_id: Mapped[int] = mapped_column(ForeignKey("products.id"), nullable=False)
-
     quantity: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
 
     cart: Mapped["Cart"] = relationship(back_populates="items")
-
     product: Mapped["Product"] = relationship(back_populates="cart_items")

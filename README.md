@@ -122,21 +122,13 @@ python seed.py
 
 ## Running Queries
 
-The project includes SQL queries in:
-
-```text
-queries/shopping_queries.sql
-```
-
-To execute the queries, run:
+The project includes SQL queries in `queries/shopping_queries.sql`. Run them with a PostgreSQL client, for example:
 
 ```bash
-python run_queries.py
+psql -d ShoppingCartDB -f queries/shopping_queries.sql
 ```
 
-The script reads the SQL statements from the query file, executes them against the PostgreSQL database, and displays query results or the number of affected rows.
-
-**Note:** Some queries modify database records using `INSERT`, `UPDATE`, and `DELETE`. Review these statements before running them. Repeated execution may change the database contents.
+Replace `ShoppingCartDB` with your database name. The file includes statements that modify records using `INSERT`, `UPDATE`, and `DELETE`; review those statements before running them. Repeated execution may change the database contents.
 
 ## Database Constraints
 
@@ -154,21 +146,16 @@ The database uses constraints to maintain data integrity:
 
 ```text
 Shopping-Cart-Database/
-│
-├── alembic/
-│   └── versions/
-│
-├── models/
-├── queries/
-├── services/
-│
-├── .env
-├── .gitignore
-├── alembic.ini
-├── database.py
-├── create_database.py
-├── seed.py
-├── run_queries.py
-├── requirements.txt
-└── README.md
+|-- alembic/
+|   `-- versions/
+|-- models/
+|-- queries/
+|-- .env
+|-- .gitignore
+|-- alembic.ini
+|-- database.py
+|-- create_database.py
+|-- seed.py
+|-- requirements.txt
+`-- README.md
 ```

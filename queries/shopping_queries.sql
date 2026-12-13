@@ -190,6 +190,8 @@ GROUP BY status;
 
 -- Query 23: Calculate the total revenue generated from paid orders.
 SELECT
-    SUM(total_amount) AS total_revenue
-FROM orders
-WHERE status = 'Paid';
+    COALESCE(SUM(oi.quantity * oi.unit_price), 0) AS total_revenue
+FROM orders AS o
+JOIN order_items AS oi
+    ON o.id = oi.order_id
+WHERE o.status = 'Paid';
